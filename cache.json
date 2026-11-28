@@ -46094,27 +46094,6 @@
       "providerUrl": "https://unsplash.com"
     }
   },
-  "offsite/outings/golf-major-hospitality-village": {
-    "url": "https://images.unsplash.com/photo-1773415626636-7bff9d6a682c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjI5ODB8MHwxfHNlYXJjaHwxfHxob3NwaXRhbGl0eSUyMGNvcnBvcmF0ZSUyMGV2ZW50JTIwb3V0ZG9vcnxlbnwxfDB8fHwxNzgyODEzNTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    "alt": "People gather outside a modern building with trees.",
-    "photographerName": "Elyssa DeDios",
-    "photographerUrl": "https://unsplash.com/@houstoncoalitionforlife?utm_source=shared_image_cache&utm_medium=referral",
-    "unsplashUrl": "https://unsplash.com/photos/people-gather-outside-a-modern-building-with-trees-oP9ePzLBX3s?utm_source=shared_image_cache&utm_medium=referral",
-    "query": "hospitality corporate event outdoor",
-    "fetchedAt": "2026-06-30T09:59:53.394Z",
-    "addedBy": "offsite",
-    "provider": "unsplash",
-    "photoId": "unsplash:1773415626636-7bff9d6a682c",
-    "licence": "unsplash-api",
-    "sourceUrl": "https://unsplash.com/photos/oP9ePzLBX3s",
-    "credit": {
-      "complete": true,
-      "text": "Photo by Elyssa DeDios on Unsplash",
-      "photographerName": "Elyssa DeDios",
-      "photographerUrl": "https://unsplash.com/@houstoncoalitionforlife",
-      "providerUrl": "https://unsplash.com"
-    }
-  },
   "offsite/outings/gps-scavenger-race-day": {
     "url": "https://images.unsplash.com/photo-1543061647-e034089f6a2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjEyODl8MHwxfHNlYXJjaHwxfHxUaGUlMjBDaXR5JTIwR3JhbmQlMjBQcml4JTIwYW1hemluZy1yYWNlJTIwY29ycG9yYXRlJTIwb3V0aW5nfGVufDF8MHx8fDE3ODczNDQ4MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "alt": "white and red Formula 1 car at pit stop with crew during daytime",
@@ -46428,27 +46407,6 @@
       "photographerName": "Owen Sellwood",
       "photographerUrl": "https://www.pexels.com/@owen-sellwood-2161316615",
       "providerUrl": "https://www.pexels.com"
-    }
-  },
-  "offsite/outings/kentucky-derby-box-day": {
-    "url": "https://images.unsplash.com/photo-1773415626636-7bff9d6a682c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjI5ODF8MHwxfHNlYXJjaHwxfHxob3NwaXRhbGl0eSUyMGNvcnBvcmF0ZSUyMGV2ZW50JTIwb3V0ZG9vcnxlbnwxfDB8fHwxNzgyODEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    "alt": "People gather outside a modern building with trees.",
-    "photographerName": "Elyssa DeDios",
-    "photographerUrl": "https://unsplash.com/@houstoncoalitionforlife?utm_source=shared_image_cache&utm_medium=referral",
-    "unsplashUrl": "https://unsplash.com/photos/people-gather-outside-a-modern-building-with-trees-oP9ePzLBX3s?utm_source=shared_image_cache&utm_medium=referral",
-    "query": "hospitality corporate event outdoor",
-    "fetchedAt": "2026-06-30T09:59:50.977Z",
-    "addedBy": "offsite",
-    "provider": "unsplash",
-    "photoId": "unsplash:1773415626636-7bff9d6a682c",
-    "licence": "unsplash-api",
-    "sourceUrl": "https://unsplash.com/photos/oP9ePzLBX3s",
-    "credit": {
-      "complete": true,
-      "text": "Photo by Elyssa DeDios on Unsplash",
-      "photographerName": "Elyssa DeDios",
-      "photographerUrl": "https://unsplash.com/@houstoncoalitionforlife",
-      "providerUrl": "https://unsplash.com"
     }
   },
   "offsite/outings/marina-half-day": {
