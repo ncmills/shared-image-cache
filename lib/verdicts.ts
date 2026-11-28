@@ -22,6 +22,10 @@ export const SURFACES: readonly string[] = [
   "oo/experience-card",
   "oo/setting-tile",
   "oo/venue-hero",
+  // OO /retreats/<setting> venue card (OutpostImage aspect-[4/3], cover) — key
+  // offsite/venues/<id>. A venue photo that shows another property is wrong at
+  // any crop; 640x480 is the card the verdicts were read at.
+  "oo/venue-card",
   "oo/sample-hero",
   "fm/destination-hero",
   // HHQ /golf-trips/<slug>/bachelor-party hero (UnsplashHero: 100% x

@@ -658,5 +658,35 @@
     "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop; pair found by the new hero ceiling-1 fanout rule",
     "verifiedAt": "2026-11-28",
     "evidence": "~/work/drv/g370b/sheet-2.jpg"
+  },
+  {
+    "key": "offsite/venues/alvear-palace-hotel-buenos-aires",
+    "photoId": "pexels:19026489",
+    "verdict": "mismatch",
+    "shows": "the Pera Palace Hotel in Istanbul, its name legible on the facade beside the door; not the Alvear Palace in Buenos Aires",
+    "crop": {
+      "surface": "oo/venue-card",
+      "w": 640,
+      "h": 480,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 4:3 retreats venue-card crop (640x480 cover); found by SN in the oo PR 145 review",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/oo145/alvear.jpg"
+  },
+  {
+    "key": "offsite/venues/suncadia",
+    "photoId": "pexels:28954801",
+    "verdict": "mismatch",
+    "shows": "Paradise Inn at Mount Rainier National Park (pexels title and alt say so); Suncadia is a different resort at Cle Elum",
+    "crop": {
+      "surface": "oo/venue-card",
+      "w": 640,
+      "h": 480,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 4:3 retreats venue-card crop (640x480 cover); found by SN in the oo PR 145 review",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/oo145/suncadia.jpg"
   }
 ]
