@@ -20,7 +20,7 @@ import {
   SURFACES,
 } from "../lib/verdicts";
 import { pickCandidate } from "../lib/select";
-import { photoIdFromUrl } from "../lib/fanout";
+import { photoIdFromUrl, checkFanout, wouldViolate } from "../lib/fanout";
 import { checkQueryItem } from "../lib/query-policy";
 import { buildQueue } from "../lib/queue";
 import type { Misses } from "../lib/misses";
@@ -480,10 +480,38 @@ try {
   // Re-fetch scope: of the bachelor keys, the queue holds EXACTLY the condemned ones.
   const misses = JSON.parse(readFileSync(resolve(__dirname, "..", "misses.json"), "utf8")) as Misses;
   const queued = buildQueue(bp, cache, misses).queue.map((q) => q.key).sort();
-  const condemnedKeys = new Set(CONDEMNED.map(([slug]) => `tdf/bachelorParty/${slug}`));
-  const evicted = CONDEMNED.map(([slug]) => `tdf/bachelorParty/${slug}`).filter((k) => !cache[k]).sort();
+  // G370b (2026-11-28): 16 more condemned on the cd7bb2c refills + hero-ceiling pairs.
+  const CONDEMNED_B: Array<[string, string]> = [
+    ["eugene-or", "unsplash:1775747259088-11edc25eee58"], ["bend-or", "unsplash:1775747259088-11edc25eee58"],
+    ["traverse-city-mi", "unsplash:1758432320311-4fbe227550f4"], ["bay-harbor-mi", "unsplash:1758432320311-4fbe227550f4"],
+    ["augusta-ga", "pexels:8965227"], ["baton-rouge-la", "pexels:16847903"], ["sheridan-wy", "pexels:20847311"],
+    ["bismarck-nd", "pexels:18847835"], ["half-moon-bay-ca", "unsplash:1766083639874-09b1a842125c"],
+    ["truckee-ca", "unsplash:1619083382085-9452906b7157"], ["akron-oh", "pexels:18543370"],
+    ["bakersfield-ca", "unsplash:1724804322911-90135e838dcb"],
+    ["edwards-co", "unsplash:1612898825929-3ee87a36087b"], ["palm-desert-ca", "unsplash:1761059725052-9fe3d153c065"],
+    ["marana-az", "unsplash:1727072258729-2e23be04fb67"], ["wickenburg-az", "unsplash:1727072258729-2e23be04fb67"],
+  ];
+  eq(CONDEMNED_B.filter(([slug, pid]) => !isDenied(committed, `tdf/bachelorParty/${slug}`, pid)).map(([s]) => s), [], "all 16 G370b key+photo pairs carry a mismatch verdict");
+  eq(CONDEMNED_B.filter(([slug, pid]) => photoIdFromUrl(cache[`tdf/bachelorParty/${slug}`]?.url ?? "") === pid).map(([s]) => s), [], "no G370b condemned photo remains on its key");
+  const allCondemned = [...CONDEMNED.map(([slug]) => slug), ...CONDEMNED_B.map(([slug]) => slug)];
+  const condemnedKeys = new Set(allCondemned.map((slug) => `tdf/bachelorParty/${slug}`));
+  const evicted = [...condemnedKeys].filter((k) => !cache[k]).sort();
   eq(queued.filter((k) => !condemnedKeys.has(k)), [], "the fetch queue holds no cached bachelor key outside the condemned set (a query change alone does not re-fetch a cached key)");
   eq(evicted.filter((k) => !queued.includes(k)), [], "every still-evicted condemned key is queued for the next fetch run");
+} catch (e) {
+  failures++;
+  console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
+}
+
+// ══ 5d. Hero surfaces: ceiling 1 (G370b) ══════════════════════════════════
+suite("hero surface ceiling 1 (G370b)");
+try {
+  const row = (id: string) => ({ url: `https://images.unsplash.com/photo-${id}?w=1080` }) as any;
+  const two = { "tdf/bachelorParty/a": row("1111111111111-aaaaaaaaaaaa"), "tdf/bachelorParty/b": row("1111111111111-aaaaaaaaaaaa") } as Cache;
+  ok(checkFanout(two).some((v) => v.rule === "surface-ceiling" && v.surface === "tdf|bachelorParty"), "two bachelor heroes sharing a photo is a violation");
+  ok(wouldViolate({ "tdf/bachelorParty/a": two["tdf/bachelorParty/a"] } as Cache, "tdf/bachelorParty/b", two["tdf/bachelorParty/a"].url), "the fetcher refuses a second bachelor hero for the same photo");
+  const tiles = { "bestman/cities/x/bars": row("2222222222222-bbbbbbbbbbbb"), "bestman/cities/y/bars": row("2222222222222-bbbbbbbbbbbb") } as Cache;
+  eq(checkFanout(tiles).length, 0, "control: mood tiles keep ceiling 2");
 } catch (e) {
   failures++;
   console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
