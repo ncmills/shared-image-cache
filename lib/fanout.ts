@@ -111,6 +111,16 @@ export interface FanoutViolation {
 export const VENUE_CEILING = 1;
 export const SURFACE_CEILING = 2;
 
+/**
+ * Per-place HERO surfaces: each key is one place's page hero, so one photo on
+ * two keys names two different places (G370b, 2026-11-28: eugene-or = bend-or
+ * and traverse-city-mi = bay-harbor-mi passed at ceiling 2). Ceiling 1.
+ */
+export const HERO_SURFACES = new Set(["tdf|bachelorParty"]);
+export function surfaceCeiling(surface: string): number {
+  return HERO_SURFACES.has(surface) ? 1 : SURFACE_CEILING;
+}
+
 /** Pure rule evaluation over a cache snapshot. */
 export function checkFanout(cache: Cache): FanoutViolation[] {
   const violations: FanoutViolation[] = [];
@@ -157,14 +167,14 @@ export function checkFanout(cache: Cache): FanoutViolation[] {
       else bySurface.set(s, [k]);
     }
     for (const [surface, sKeys] of bySurface) {
-      if (sKeys.length > SURFACE_CEILING) {
+      if (sKeys.length > surfaceCeiling(surface)) {
         violations.push({
           rule: "surface-ceiling",
           photoId: pid,
           keys: sKeys.sort(),
           surface,
           detail:
-            `photo ${pid} appears ${sKeys.length}× on surface ${surface} (ceiling ${SURFACE_CEILING}): ` +
+            `photo ${pid} appears ${sKeys.length}× on surface ${surface} (ceiling ${surfaceCeiling(surface)}): ` +
             sKeys.sort().join(", "),
         });
       }
@@ -198,5 +208,5 @@ export function wouldViolate(cache: Cache, key: string, url: string): boolean {
     else if (surfaceOf(k) === mySurface) surfaceWearers++;
   }
   if (venueWearers > 0) return true; // a tile must not wear a venue's identity photo
-  return surfaceWearers >= SURFACE_CEILING;
+  return surfaceWearers >= surfaceCeiling(mySurface);
 }

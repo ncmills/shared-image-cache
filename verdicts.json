@@ -418,5 +418,245 @@
     "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 4:3 card crop after SN sd103-2 review flagged it",
     "verifiedAt": "2026-11-28",
     "evidence": "~/work/screenshots/2026-11-28-oo-photo-1773415626636.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sd103-2.md"
+  },
+  {
+    "key": "tdf/bachelorParty/eugene-or",
+    "photoId": "unsplash:1775747259088-11edc25eee58",
+    "verdict": "mismatch",
+    "shows": "a shingled coastal Oregon shopping street (Cannon Beach style), not Eugene; same photo was also on bend-or",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/bend-or",
+    "photoId": "unsplash:1775747259088-11edc25eee58",
+    "verdict": "mismatch",
+    "shows": "a shingled coastal Oregon shopping street, not Bend; same photo was also on eugene-or",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/traverse-city-mi",
+    "photoId": "unsplash:1758432320311-4fbe227550f4",
+    "verdict": "mismatch",
+    "shows": "the MICHIGAN theater marquee in a DISTRICT street (Ann Arbor), not Traverse City; same photo was also on bay-harbor-mi",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/bay-harbor-mi",
+    "photoId": "unsplash:1758432320311-4fbe227550f4",
+    "verdict": "mismatch",
+    "shows": "the MICHIGAN theater marquee (Ann Arbor), not Bay Harbor; same photo was also on traverse-city-mi",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/augusta-ga",
+    "photoId": "pexels:8965227",
+    "verdict": "mismatch",
+    "shows": "a red WINE neon in a hat-shop window; the cache alt names Savannah, not Augusta",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/baton-rouge-la",
+    "photoId": "pexels:16847903",
+    "verdict": "mismatch",
+    "shows": "a BAR blade sign on a yellow brick wall; the cache alt names Chattanooga, not Baton Rouge",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/sheridan-wy",
+    "photoId": "pexels:20847311",
+    "verdict": "mismatch",
+    "shows": "the Million Dollar Cowboy Bar in Jackson, WY, not Sheridan",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/bismarck-nd",
+    "photoId": "pexels:18847835",
+    "verdict": "mismatch",
+    "shows": "the Rushmore Candy Co. building (Keystone, SD), not Bismarck",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/half-moon-bay-ca",
+    "photoId": "unsplash:1766083639874-09b1a842125c",
+    "verdict": "mismatch",
+    "shows": "quality call: a state-beach sign in dry grass with a road-closed barrier at the hero crop; no town or night-out scene, too weak for a bachelor hero",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/truckee-ca",
+    "photoId": "unsplash:1619083382085-9452906b7157",
+    "verdict": "mismatch",
+    "shows": "Hollywood Boulevard (HOLLYWOOD signage, palms, Silk Road banners), not Truckee",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/akron-oh",
+    "photoId": "pexels:18543370",
+    "verdict": "mismatch",
+    "shows": "black-and-white sign for The Quality Bar and Sizzle Pie (a Pacific Northwest chain), not Akron",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/bakersfield-ca",
+    "photoId": "unsplash:1724804322911-90135e838dcb",
+    "verdict": "mismatch",
+    "shows": "a black-and-white Mexicali Mexican Food sign, almost all black at the hero crop; place not shown",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop after SN sic22 review flagged the cd7bb2c refills",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-0.jpg, sheet-1.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sic22.md"
+  },
+  {
+    "key": "tdf/bachelorParty/edwards-co",
+    "photoId": "unsplash:1612898825929-3ee87a36087b",
+    "verdict": "mismatch",
+    "shows": "Pikes Peak over the Colorado Springs city lights; right for colorado-springs-co (kept there), not Edwards",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop; pair found by the new hero ceiling-1 fanout rule",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-2.jpg"
+  },
+  {
+    "key": "tdf/bachelorParty/palm-desert-ca",
+    "photoId": "unsplash:1761059725052-9fe3d153c065",
+    "verdict": "mismatch",
+    "shows": "the Aquarius and Edgewater casinos in Laughlin, NV; right for laughlin-nv (kept there), not Palm Desert",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop; pair found by the new hero ceiling-1 fanout rule",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-2.jpg"
+  },
+  {
+    "key": "tdf/bachelorParty/marana-az",
+    "photoId": "unsplash:1727072258729-2e23be04fb67",
+    "verdict": "mismatch",
+    "shows": "the Superstition Mountains with saguaro (east of Phoenix), not Marana; same photo was also on wickenburg-az",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop; pair found by the new hero ceiling-1 fanout rule",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-2.jpg"
+  },
+  {
+    "key": "tdf/bachelorParty/wickenburg-az",
+    "photoId": "unsplash:1727072258729-2e23be04fb67",
+    "verdict": "mismatch",
+    "shows": "the Superstition Mountains with saguaro (east of Phoenix), not Wickenburg; same photo was also on marana-az",
+    "crop": {
+      "surface": "hhq/bachelor-hero",
+      "w": 800,
+      "h": 280,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 800x280 hero crop; pair found by the new hero ceiling-1 fanout rule",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/drv/g370b/sheet-2.jpg"
   }
 ]
