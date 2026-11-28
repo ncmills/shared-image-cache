@@ -30,7 +30,7 @@ import { mirrorProject } from "./mirror-overrides";
 import { migrateShowcases, migrateTdf } from "./seed-from-projects";
 import { planEviction, applyEviction } from "./evict-duplicates";
 import { backfillM6, serializeCache } from "./backfill-m6";
-import { ledgerGrowth } from "./check-m6";
+import { ledgerGrowth, deniedOnCache } from "./check-m6";
 
 let failures = 0;
 let checks = 0;
@@ -512,6 +512,20 @@ try {
   ok(wouldViolate({ "tdf/bachelorParty/a": two["tdf/bachelorParty/a"] } as Cache, "tdf/bachelorParty/b", two["tdf/bachelorParty/a"].url), "the fetcher refuses a second bachelor hero for the same photo");
   const tiles = { "bestman/cities/x/bars": row("2222222222222-bbbbbbbbbbbb"), "bestman/cities/y/bars": row("2222222222222-bbbbbbbbbbbb") } as Cache;
   eq(checkFanout(tiles).length, 0, "control: mood tiles keep ceiling 2");
+} catch (e) {
+  failures++;
+  console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
+}
+
+// ══ 5e. gate:m6 fails on a condemned photo back on its key (SN sic21-23) ══
+suite("gate:m6 denied photo on cache");
+try {
+  const committed = loadVerdicts();
+  const cache = JSON.parse(readFileSync(resolve(__dirname, "..", "cache.json"), "utf8")) as Cache;
+  eq(deniedOnCache(cache, committed), [], "committed cache: no key carries a photo with a mismatch verdict");
+  const K = "offsite/outings/kentucky-derby-box-day";
+  const restored = { ...cache, [K]: { ...(cache[K] ?? {}), url: "https://images.unsplash.com/photo-1773415626636-7bff9d6a682c?w=1080" } } as Cache;
+  eq(deniedOnCache(restored, committed), [K], "control: the protest photo restored on kentucky-derby-box-day is caught");
 } catch (e) {
   failures++;
   console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
