@@ -390,6 +390,36 @@
     "evidence": "~/work/drv/g370/bpsheet-0.jpg tile 18; ~/work/drv/g370/hhq-findings.md \u00a7A"
   },
   {
+    "key": "offsite/outings/golf-major-hospitality-village",
+    "photoId": "unsplash:1773415626636-7bff9d6a682c",
+    "verdict": "mismatch",
+    "shows": "a protest with placards outside a Planned Parenthood office building, its sign legible; no golf course, tournament or hospitality village",
+    "crop": {
+      "surface": "oo/experience-card",
+      "w": 800,
+      "h": 600,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 4:3 card crop after SN sd103-2 review flagged it",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/screenshots/2026-11-28-oo-photo-1773415626636.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sd103-2.md"
+  },
+  {
+    "key": "offsite/outings/kentucky-derby-box-day",
+    "photoId": "unsplash:1773415626636-7bff9d6a682c",
+    "verdict": "mismatch",
+    "shows": "a protest with placards outside a Planned Parenthood office building, its sign legible; no horses, track or box",
+    "crop": {
+      "surface": "oo/experience-card",
+      "w": 800,
+      "h": 600,
+      "fit": "cover"
+    },
+    "verifiedBy": "DRV (cc session on the mini) viewed the pixels at the 4:3 card crop after SN sd103-2 review flagged it",
+    "verifiedAt": "2026-11-28",
+    "evidence": "~/work/screenshots/2026-11-28-oo-photo-1773415626636.jpg; ~/work/wave-sn/SAT-RESTART/REVIEW-1325/sd103-2.md"
+  },
+  {
     "key": "tdf/bachelorParty/eugene-or",
     "photoId": "unsplash:1775747259088-11edc25eee58",
     "verdict": "mismatch",
@@ -513,7 +543,7 @@
     "key": "tdf/bachelorParty/half-moon-bay-ca",
     "photoId": "unsplash:1766083639874-09b1a842125c",
     "verdict": "mismatch",
-    "shows": "the right place but a state-beach sign in dry grass with a road-closed barrier; no town or night-out scene for a bachelor hero",
+    "shows": "quality call: a state-beach sign in dry grass with a road-closed barrier at the hero crop; no town or night-out scene, too weak for a bachelor hero",
     "crop": {
       "surface": "hhq/bachelor-hero",
       "w": 800,
