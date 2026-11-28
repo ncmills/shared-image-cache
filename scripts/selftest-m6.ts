@@ -451,7 +451,15 @@ try {
   const cache = JSON.parse(readFileSync(resolve(__dirname, "..", "cache.json"), "utf8")) as Cache;
   const stillOn = CONDEMNED.filter(([slug, id]) => photoIdFromUrl(cache[`tdf/bachelorParty/${slug}`]?.url ?? "") === `unsplash:${id}`);
   eq(stillOn, [], "no condemned photoId remains on its key in cache.json");
-  ok(CONDEMNED.every(([slug]) => !cache[`tdf/bachelorParty/${slug}`]), "every condemned key is evicted (absent → queued by the next fetch run)");
+  // Durable form (the eviction-only check went red for good once the 2026-11-24
+  // fetch run refilled the keys, cd7bb2c): each condemned key is either still
+  // evicted or refilled AFTER the verdicts landed, with a non-condemned photo.
+  const VERDICT_AT = "2026-11-24T00:00:00.000Z";
+  const staleRefill = CONDEMNED.filter(([slug]) => {
+    const e = cache[`tdf/bachelorParty/${slug}`];
+    return e && !((e.fetchedAt ?? "") >= VERDICT_AT);
+  }).map(([slug]) => slug);
+  eq(staleRefill, [], "every condemned key is evicted or refilled after the verdicts (fetchedAt >= 2026-11-24)");
 
   // select.ts, on the REAL committed verdicts: the condemned photo is skipped.
   const [s0, id0] = CONDEMNED[0];
@@ -472,7 +480,10 @@ try {
   // Re-fetch scope: of the bachelor keys, the queue holds EXACTLY the condemned ones.
   const misses = JSON.parse(readFileSync(resolve(__dirname, "..", "misses.json"), "utf8")) as Misses;
   const queued = buildQueue(bp, cache, misses).queue.map((q) => q.key).sort();
-  eq(queued, CONDEMNED.map(([slug]) => `tdf/bachelorParty/${slug}`).sort(), "the next fetch run queues exactly the 26 condemned bachelor keys (a query change alone does not re-fetch a cached key)");
+  const condemnedKeys = new Set(CONDEMNED.map(([slug]) => `tdf/bachelorParty/${slug}`));
+  const evicted = CONDEMNED.map(([slug]) => `tdf/bachelorParty/${slug}`).filter((k) => !cache[k]).sort();
+  eq(queued.filter((k) => !condemnedKeys.has(k)), [], "the fetch queue holds no cached bachelor key outside the condemned set (a query change alone does not re-fetch a cached key)");
+  eq(evicted.filter((k) => !queued.includes(k)), [], "every still-evicted condemned key is queued for the next fetch run");
 } catch (e) {
   failures++;
   console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
