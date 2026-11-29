@@ -5,6 +5,12 @@
     "reason": "all-candidates-at-ceiling",
     "attempts": 4
   },
+  "offsite/venues/alvear-palace-hotel-buenos-aires": {
+    "query": "Alvear Palace Hotel Buenos Aires exterior",
+    "at": "2026-11-29T03:00:31.888Z",
+    "reason": "all-candidates-denied",
+    "attempts": 1
+  },
   "offsite/venues/awasi-mendoza": {
     "query": "Awasi Mendoza Luján de Cuyo, Mendoza",
     "at": "2026-11-20T03:05:13.837Z",
@@ -76,6 +82,12 @@
     "at": "2026-11-20T03:05:37.225Z",
     "reason": "all-candidates-at-ceiling",
     "attempts": 4
+  },
+  "offsite/venues/suncadia": {
+    "query": "Suncadia Resort lodge Cascade mountains aerial Washington",
+    "at": "2026-11-29T03:00:26.469Z",
+    "reason": "all-candidates-at-ceiling",
+    "attempts": 1
   },
   "offsite/venues/the-sagamore-lake-george": {
     "query": "Sagamore Resort Lake George island aerial New York",
