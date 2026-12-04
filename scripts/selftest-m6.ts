@@ -20,7 +20,7 @@ import {
   SURFACES,
 } from "../lib/verdicts";
 import { pickCandidate } from "../lib/select";
-import { photoIdFromUrl } from "../lib/fanout";
+import { photoIdFromUrl, checkFanout, wouldViolate } from "../lib/fanout";
 import { checkQueryItem } from "../lib/query-policy";
 import { buildQueue } from "../lib/queue";
 import type { Misses } from "../lib/misses";
@@ -30,7 +30,7 @@ import { mirrorProject } from "./mirror-overrides";
 import { migrateShowcases, migrateTdf } from "./seed-from-projects";
 import { planEviction, applyEviction } from "./evict-duplicates";
 import { backfillM6, serializeCache } from "./backfill-m6";
-import { ledgerGrowth } from "./check-m6";
+import { ledgerGrowth, deniedOnCache } from "./check-m6";
 
 let failures = 0;
 let checks = 0;
@@ -451,7 +451,15 @@ try {
   const cache = JSON.parse(readFileSync(resolve(__dirname, "..", "cache.json"), "utf8")) as Cache;
   const stillOn = CONDEMNED.filter(([slug, id]) => photoIdFromUrl(cache[`tdf/bachelorParty/${slug}`]?.url ?? "") === `unsplash:${id}`);
   eq(stillOn, [], "no condemned photoId remains on its key in cache.json");
-  ok(CONDEMNED.every(([slug]) => !cache[`tdf/bachelorParty/${slug}`]), "every condemned key is evicted (absent → queued by the next fetch run)");
+  // Durable form (the eviction-only check went red for good once the 2026-11-24
+  // fetch run refilled the keys, cd7bb2c): each condemned key is either still
+  // evicted or refilled AFTER the verdicts landed, with a non-condemned photo.
+  const VERDICT_AT = "2026-11-24T00:00:00.000Z";
+  const staleRefill = CONDEMNED.filter(([slug]) => {
+    const e = cache[`tdf/bachelorParty/${slug}`];
+    return e && !((e.fetchedAt ?? "") >= VERDICT_AT);
+  }).map(([slug]) => slug);
+  eq(staleRefill, [], "every condemned key is evicted or refilled after the verdicts (fetchedAt >= 2026-11-24)");
 
   // select.ts, on the REAL committed verdicts: the condemned photo is skipped.
   const [s0, id0] = CONDEMNED[0];
@@ -472,7 +480,52 @@ try {
   // Re-fetch scope: of the bachelor keys, the queue holds EXACTLY the condemned ones.
   const misses = JSON.parse(readFileSync(resolve(__dirname, "..", "misses.json"), "utf8")) as Misses;
   const queued = buildQueue(bp, cache, misses).queue.map((q) => q.key).sort();
-  eq(queued, CONDEMNED.map(([slug]) => `tdf/bachelorParty/${slug}`).sort(), "the next fetch run queues exactly the 26 condemned bachelor keys (a query change alone does not re-fetch a cached key)");
+  // G370b (2026-11-28): 16 more condemned on the cd7bb2c refills + hero-ceiling pairs.
+  const CONDEMNED_B: Array<[string, string]> = [
+    ["eugene-or", "unsplash:1775747259088-11edc25eee58"], ["bend-or", "unsplash:1775747259088-11edc25eee58"],
+    ["traverse-city-mi", "unsplash:1758432320311-4fbe227550f4"], ["bay-harbor-mi", "unsplash:1758432320311-4fbe227550f4"],
+    ["augusta-ga", "pexels:8965227"], ["baton-rouge-la", "pexels:16847903"], ["sheridan-wy", "pexels:20847311"],
+    ["bismarck-nd", "pexels:18847835"], ["half-moon-bay-ca", "unsplash:1766083639874-09b1a842125c"],
+    ["truckee-ca", "unsplash:1619083382085-9452906b7157"], ["akron-oh", "pexels:18543370"],
+    ["bakersfield-ca", "unsplash:1724804322911-90135e838dcb"],
+    ["edwards-co", "unsplash:1612898825929-3ee87a36087b"], ["palm-desert-ca", "unsplash:1761059725052-9fe3d153c065"],
+    ["marana-az", "unsplash:1727072258729-2e23be04fb67"], ["wickenburg-az", "unsplash:1727072258729-2e23be04fb67"],
+  ];
+  eq(CONDEMNED_B.filter(([slug, pid]) => !isDenied(committed, `tdf/bachelorParty/${slug}`, pid)).map(([s]) => s), [], "all 16 G370b key+photo pairs carry a mismatch verdict");
+  eq(CONDEMNED_B.filter(([slug, pid]) => photoIdFromUrl(cache[`tdf/bachelorParty/${slug}`]?.url ?? "") === pid).map(([s]) => s), [], "no G370b condemned photo remains on its key");
+  const allCondemned = [...CONDEMNED.map(([slug]) => slug), ...CONDEMNED_B.map(([slug]) => slug)];
+  const condemnedKeys = new Set(allCondemned.map((slug) => `tdf/bachelorParty/${slug}`));
+  const evicted = [...condemnedKeys].filter((k) => !cache[k]).sort();
+  eq(queued.filter((k) => !condemnedKeys.has(k)), [], "the fetch queue holds no cached bachelor key outside the condemned set (a query change alone does not re-fetch a cached key)");
+  eq(evicted.filter((k) => !queued.includes(k)), [], "every still-evicted condemned key is queued for the next fetch run");
+} catch (e) {
+  failures++;
+  console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
+}
+
+// ══ 5d. Hero surfaces: ceiling 1 (G370b) ══════════════════════════════════
+suite("hero surface ceiling 1 (G370b)");
+try {
+  const row = (id: string) => ({ url: `https://images.unsplash.com/photo-${id}?w=1080` }) as any;
+  const two = { "tdf/bachelorParty/a": row("1111111111111-aaaaaaaaaaaa"), "tdf/bachelorParty/b": row("1111111111111-aaaaaaaaaaaa") } as Cache;
+  ok(checkFanout(two).some((v) => v.rule === "surface-ceiling" && v.surface === "tdf|bachelorParty"), "two bachelor heroes sharing a photo is a violation");
+  ok(wouldViolate({ "tdf/bachelorParty/a": two["tdf/bachelorParty/a"] } as Cache, "tdf/bachelorParty/b", two["tdf/bachelorParty/a"].url), "the fetcher refuses a second bachelor hero for the same photo");
+  const tiles = { "bestman/cities/x/bars": row("2222222222222-bbbbbbbbbbbb"), "bestman/cities/y/bars": row("2222222222222-bbbbbbbbbbbb") } as Cache;
+  eq(checkFanout(tiles).length, 0, "control: mood tiles keep ceiling 2");
+} catch (e) {
+  failures++;
+  console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);
+}
+
+// ══ 5e. gate:m6 fails on a condemned photo back on its key (SN sic21-23) ══
+suite("gate:m6 denied photo on cache");
+try {
+  const committed = loadVerdicts();
+  const cache = JSON.parse(readFileSync(resolve(__dirname, "..", "cache.json"), "utf8")) as Cache;
+  eq(deniedOnCache(cache, committed), [], "committed cache: no key carries a photo with a mismatch verdict");
+  const K = "offsite/outings/kentucky-derby-box-day";
+  const restored = { ...cache, [K]: { ...(cache[K] ?? {}), url: "https://images.unsplash.com/photo-1773415626636-7bff9d6a682c?w=1080" } } as Cache;
+  eq(deniedOnCache(restored, committed), [K], "control: the protest photo restored on kentucky-derby-box-day is caught");
 } catch (e) {
   failures++;
   console.error(`  ✗ ${currentSuite}: threw ${e instanceof Error ? e.message : e}`);

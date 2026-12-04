@@ -11,6 +11,7 @@
  *     a query on a new link, fields that differ from toM6Entry's derivation,
  *     a `verified` stamp inside cache.json
  *   · verdicts.json malformed, or a verdict edited/removed versus the base ref
+ *   · a cached key carries a photo with a mismatch verdict for that key
  *
  * Reports (does not fail on): pre-M6 rows still owed, and `stale` verdicts —
  * a re-fetch legitimately swaps photos, and failing on that is how a guard
@@ -26,7 +27,7 @@ import { resolve } from "node:path";
 import { execSync } from "node:child_process";
 import type { Cache, ImageVerdict } from "../lib/types";
 import { checkM6, hasM6Fields } from "../lib/m6";
-import { checkAppendOnly, loadVerdicts, validateVerdicts, verdictStatus } from "../lib/verdicts";
+import { checkAppendOnly, isDenied, loadVerdicts, validateVerdicts, verdictStatus } from "../lib/verdicts";
 import { photoIdFromUrl } from "../lib/fanout";
 
 const REPO_ROOT = resolve(__dirname, "..");
@@ -75,6 +76,13 @@ function baseLedger(ref: string): Set<string> | null {
   return c === null ? null : new Set(Object.keys(JSON.parse(c)));
 }
 
+/** Keys whose CURRENT cached photo carries a mismatch verdict (SN sic21-23 should-fix 1). */
+export function deniedOnCache(cache: Cache, verdicts: ImageVerdict[]): string[] {
+  return Object.keys(cache)
+    .filter((key) => isDenied(verdicts, key, photoIdFromUrl(cache[key].url)))
+    .sort();
+}
+
 function main() {
   let failed = false;
   const cache = JSON.parse(readFileSync(resolve(REPO_ROOT, "cache.json"), "utf8")) as Cache;
@@ -114,6 +122,13 @@ function main() {
     }
   } else {
     console.log("  · SKIP append-only checks (verdicts, ledger) — no base ref (shallow clone)");
+  }
+
+  // FAIL: a key still wears a photo judged a mismatch for it (a condemned photo restored).
+  const denied = deniedOnCache(cache, verdicts);
+  if (denied.length) {
+    failed = true;
+    console.error(`✘ gate:m6 — ${denied.length} key(s) carry a photo with a mismatch verdict (evict it): ${denied.slice(0, 10).join(", ")}`);
   }
 
   // Report-only: verdicts that no longer describe the photo the key carries.
