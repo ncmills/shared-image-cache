@@ -1,9 +1,9 @@
 {
   "offsite/venues/allison-inn-willamette": {
     "query": "Allison Inn Willamette Valley vineyard Oregon",
-    "at": "2026-11-20T03:05:34.538Z",
+    "at": "2026-12-20T07:58:46.560Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/alvear-palace-hotel-buenos-aires": {
     "query": "Alvear Palace Hotel Buenos Aires exterior",
@@ -13,9 +13,9 @@
   },
   "offsite/venues/awasi-mendoza": {
     "query": "Awasi Mendoza Luján de Cuyo, Mendoza",
-    "at": "2026-11-20T03:05:13.837Z",
+    "at": "2026-12-20T07:58:27.491Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/carneros-resort": {
     "query": "Carneros Resort Napa Valley cottages vineyard hilltop pool",
@@ -31,27 +31,27 @@
   },
   "offsite/venues/grand-hotel-mackinac": {
     "query": "Grand Hotel Mackinac Island Lake Huron porch",
-    "at": "2026-11-20T03:05:08.570Z",
+    "at": "2026-12-20T07:58:21.558Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/grand-wailea": {
     "query": "Grand Wailea Waldorf Astoria Maui mega resort oceanfront",
-    "at": "2026-11-20T03:05:26.634Z",
+    "at": "2026-12-20T07:58:38.382Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/hotel-castillo-santa-cecilia-guanajuato": {
     "query": "Hotel Castillo Santa Cecilia Latin America & Caribbean",
-    "at": "2026-11-20T03:05:39.832Z",
+    "at": "2026-12-20T07:58:52.833Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/kokomo-private-island-fiji": {
     "query": "Kokomo Private Island Fiji Great Astrolabe Reef villas aerial",
-    "at": "2026-11-20T03:05:31.946Z",
+    "at": "2026-12-20T07:58:43.854Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/la-mamounia-marrakech": {
     "query": "La Mamounia Marrakech palace gardens courtyard Moorish arches",
@@ -67,21 +67,21 @@
   },
   "offsite/venues/qasr-al-sarab-liwa": {
     "query": "Qasr Al Sarab Desert Resort by Anantara Liwa / Empty Quarter (Rub' al Khali), Abu Dhabi, UAE",
-    "at": "2026-11-20T03:05:21.299Z",
+    "at": "2026-12-20T07:58:32.612Z",
     "reason": "no-results",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/singita-sabi-sand": {
     "query": "Singita Boulders Lodge Sabi Sand safari",
-    "at": "2026-11-20T03:05:29.279Z",
+    "at": "2026-12-20T07:58:41.061Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/stanly-ranch-napa": {
     "query": "Stanly Ranch Auberge Napa vineyard cottages",
-    "at": "2026-11-20T03:05:37.225Z",
+    "at": "2026-12-20T07:58:50.198Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/suncadia": {
     "query": "Suncadia Resort lodge Cascade mountains aerial Washington",
@@ -89,22 +89,16 @@
     "reason": "all-candidates-at-ceiling",
     "attempts": 1
   },
-  "offsite/venues/the-sagamore-lake-george": {
-    "query": "Sagamore Resort Lake George island aerial New York",
-    "at": "2026-11-20T03:05:23.908Z",
-    "reason": "all-candidates-at-ceiling",
-    "attempts": 4
-  },
   "offsite/venues/vista-flores-estancia-mendoza": {
     "query": "Vista Flores / Estancia-style buyout, Uco Valley Uco Valley, Mendoza",
-    "at": "2026-11-20T03:05:11.294Z",
+    "at": "2026-12-20T07:58:24.595Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   },
   "offsite/venues/wilderness-botswana-cluster": {
     "query": "Wilderness Mombo / DumaTau / Vumbura Cluster Okavango & Linyanti, Botswana",
-    "at": "2026-11-20T03:05:16.386Z",
+    "at": "2026-12-20T07:58:30.225Z",
     "reason": "all-candidates-at-ceiling",
-    "attempts": 4
+    "attempts": 5
   }
 }

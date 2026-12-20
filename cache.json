@@ -73556,6 +73556,31 @@
       "offsite"
     ]
   },
+  "offsite/venues/the-sagamore-lake-george": {
+    "url": "https://images.pexels.com/photos/40847017/pexels-photo-40847017.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "alt": "A scenic view of a cruise boat near the shoreline of Lake George with lush green hills in the background.",
+    "photographerName": "Luca Sullivan",
+    "photographerUrl": "https://www.pexels.com/@luca-sullivan-2163382165",
+    "unsplashUrl": "https://www.pexels.com/photo/scenic-cruise-boat-on-lake-george-under-blue-skies-40847017/",
+    "query": "Sagamore Resort Lake George island aerial New York",
+    "fetchedAt": "2026-12-20T07:58:35.315Z",
+    "provider": "pexels",
+    "photoId": "pexels:40847017",
+    "licence": "pexels-api",
+    "sourceUrl": "https://www.pexels.com/photo/40847017/",
+    "credit": {
+      "complete": true,
+      "text": "Photo by Luca Sullivan on Pexels",
+      "photographerName": "Luca Sullivan",
+      "photographerUrl": "https://www.pexels.com/@luca-sullivan-2163382165",
+      "providerUrl": "https://www.pexels.com"
+    },
+    "addedBy": "offsite",
+    "placeId": "the-sagamore-lake-george",
+    "brands": [
+      "offsite"
+    ]
+  },
   "offsite/venues/the-sebastian-vail": {
     "url": "https://images.unsplash.com/photo-1574342883012-781fd13f9f37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjI5ODB8MHwxfHNlYXJjaHwxfHxUaGUlMjBTZWJhc3RpYW4lMjBWYWlsJTIwVmlsbGFnZSUyMHNraSUyMHJlc29ydCUyMENvbG9yYWRvJTIwd2ludGVyfGVufDF8MHx8fDE3ODI3NTQ1Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "alt": "brown wooden houses during daytime",
